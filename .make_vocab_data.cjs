@@ -1,0 +1,12 @@
+const fs=require('fs');
+const file='index.html';let html=fs.readFileSync(file,'utf8');
+const marker='const VOCABULARY_TOPICS = ';const start=html.indexOf(marker)+marker.length;const end=html.indexOf('\n    let vocabularyTopic',start);
+const topics=JSON.parse(html.slice(start,end));
+const groups=[['Getting Started',1,8],['Home',9,13],['People',14,27],['Food and Drink',28,33],['Work',34,43],['Travel',44,50],['The Environment',51,53],['Animals',54,57],['Activities',58,62],['Arts and the Media',63,67],['Health',68,71],['Around Town',72,75],['Science and Technology',76,78]];
+topics.forEach(t=>{t.unit=t.page===343?0:Math.round((t.page-8)/4);t.category=(groups.find(g=>t.unit>=g[1]&&t.unit<=g[2])||[])[0]||'Book index';});
+topics.push({unit:78,page:320,title:'Science',category:'Science and Technology',words:['safety goggles','microscope','biologist','solid','DNA','cloning','Bunsen burner','test tube','test tubes','chemist','genetic','biology','chemistry','chemical','chemicals','cell','cells','scientist','magnet','molecule','molecules','experiment','static electricity','electric shock','record','dissolve','cool','observe','heat','freeze','result','results','attract','burn','melt','repel','boil','float','mortar','pour','evaporate','sink','hypothesis','beaker','steam','crystal','crystals','battery','physics','pestle','reaction']});
+fs.writeFileSync('vocabulary-data.js','window.VOCABULARY_TOPICS = '+JSON.stringify(topics)+';\n');
+html=html.slice(0,start)+'window.VOCABULARY_TOPICS'+html.slice(end);
+html=html.replace('  <script>\n    // =========================================================================\n    // 1. ЗВУКОВЫЕ','  <script src="vocabulary-data.js"></script>\n  <script>\n    // =========================================================================\n    // 1. ЗВУКОВЫЕ');
+fs.writeFileSync(file,html);
+console.log(`Units=${topics.filter(t=>t.unit>0).length}; entries=${topics.reduce((n,t)=>n+t.words.length,0)}; categories=${groups.length}`);
