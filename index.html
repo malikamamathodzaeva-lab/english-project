@@ -195,6 +195,27 @@
 
     .draw-tool { padding: .4rem .7rem; border: 1px solid rgba(212,175,55,.4); border-radius: .65rem; background: #18221b; color: #f3d576; cursor: pointer; }
     .draw-tool:hover, .draw-tool.active { background: #d4af37; color: #101511; }
+
+    @media (max-width: 640px) {
+      body { font-size: 16px; line-height: 1.6; }
+      header > div { padding: .65rem .75rem; gap: .6rem; }
+      header h1 { font-size: clamp(1rem, 4.6vw, 1.25rem); overflow-wrap: anywhere; }
+      #sideDrawer { width: min(88vw, 22rem); max-width: 100vw; height: 100vh; height: 100dvh; padding-bottom: env(safe-area-inset-bottom); }
+      main { padding: 1rem .75rem !important; gap: 1.25rem; }
+      main > section > .gold-frame { padding: 1rem !important; }
+      main label { min-width: 0; }
+      main input, main select, main textarea { min-width: 0; max-width: 100%; font-size: 16px; }
+      #librarySearch { width: 100%; }
+      #screenDrawingToolbar {
+        left: .5rem; right: .5rem; bottom: calc(.5rem + env(safe-area-inset-bottom));
+        max-width: none; max-height: 32dvh; overflow: auto; justify-content: center;
+        padding: .5rem; gap: .35rem;
+      }
+      #screenDrawingToolbar button, #screenDrawingToolbar select { min-height: 40px; }
+      .ornate-baguette { border-width: 3px; outline-width: 1px; }
+      audio, video, canvas, svg { max-width: 100%; }
+      button { touch-action: manipulation; }
+    }
   </style>
 </head>
 <body class="lace-pattern min-h-screen flex flex-col">
